@@ -8,6 +8,11 @@ from sqlalchemy.orm import Session
 from .config import DATA_DIR
 from .ingest import ingest_items, slugify
 from .models import Category, Tool, ToolSource, User, UserInterest
+from .auth import hash_password
+
+# The demo account that seed makes. Change it on a real deployment.
+DEMO_EMAIL = "maya@example.edu"
+DEMO_PASSWORD = "cogni1234"
 
 CATEGORIES = [
     ("General Assistant", "Chat assistants that answer questions and explain topics.",
@@ -117,7 +122,8 @@ def seed_all(session: Session) -> None:
                                title=f"{name} website"))
         tools[name] = tool
 
-    student = User(name="Maya Chen", email="maya@example.edu")
+    student = User(name="Maya Chen", email=DEMO_EMAIL,
+                   password_hash=hash_password(DEMO_PASSWORD))
     session.add(student)
     session.flush()
     for index, slug in enumerate(["notes-study", "research", "writing", "coding"]):

@@ -31,6 +31,13 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
 LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "30"))
 
+# --- Login ---
+# Leave SECRET_KEY empty: the app makes a random key and saves data/secret.key.
+SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
+SESSION_COOKIE = "cogni_session"
+SESSION_DAYS = int(os.getenv("SESSION_DAYS", "7"))
+SESSION_SECURE = os.getenv("SESSION_SECURE", "").lower() in {"1", "true", "yes"}
+
 
 def database_url() -> str:
     """MySQL when configured, otherwise SQLite for a zero-setup demo."""

@@ -2,7 +2,7 @@
 
 from contextlib import contextmanager
 
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, inspect, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from . import config
@@ -42,9 +42,22 @@ def session_scope():
         session.close()
 
 
+def _migrate(engine) -> None:
+    """Add the password column to an old database that was made before login."""
+    inspector = inspect(engine)
+    if "users" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("users")}
+    if "password_hash" not in columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE users ADD COLUMN password_hash VARCHAR(255)"))
+
+
 def init_db(seed: bool = True) -> None:
     """Create tables, then load the starter data one time."""
-    Base.metadata.create_all(get_engine())
+    engine = get_engine()
+    Base.metadata.create_all(engine)
+    _migrate(engine)
     if not seed:
         return
     with session_scope() as session:

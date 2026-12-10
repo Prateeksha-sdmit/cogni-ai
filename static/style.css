@@ -184,6 +184,24 @@ button.link {
 
 footer { padding: 6px 20px 40px; color: var(--muted); font-size: 13px; }
 
+/* ---------- login ---------- */
+.userbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  opacity: 0.92;
+}
+.userbar .ghost { padding: 6px 14px; }
+
+.auth { max-width: 460px; margin: 26px auto 0; }
+.switcher { display: flex; gap: 8px; margin-bottom: 6px; }
+.form-actions { margin-top: 18px; }
+.error { margin-top: 14px; color: #b42318; font-size: 14px; }
+#demo-note { margin-top: 14px; }
+
 @media (max-width: 620px) {
   header h1 { font-size: 28px; }
   .card { padding: 18px; }

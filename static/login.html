@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cogni AI — Sign in</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Cogni <span>AI</span></h1>
+      <p class="tag">Sign in to get your own ranked AI tool briefing.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card auth">
+      <div class="switcher">
+        <button class="tab on" id="tab-login" type="button">Sign in</button>
+        <button class="tab" id="tab-signup" type="button">Create account</button>
+      </div>
+
+      <form id="login-form">
+        <label>Login (email)
+          <input id="login-email" type="email" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input id="login-password" type="password" autocomplete="current-password" required />
+        </label>
+        <div class="row form-actions">
+          <button type="submit">Sign in</button>
+        </div>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <label>Name
+          <input id="signup-name" autocomplete="name" required />
+        </label>
+        <label>Login (email)
+          <input id="signup-email" type="email" autocomplete="username" required />
+        </label>
+        <label>Password
+          <input id="signup-password" type="password" minlength="6" autocomplete="new-password" required />
+        </label>
+        <p class="muted">Pick your topics. They set your ranking.</p>
+        <div id="interest-chips" class="chips"></div>
+        <div class="row form-actions">
+          <button type="submit">Create account</button>
+        </div>
+      </form>
+
+      <p class="error hidden" id="auth-error"></p>
+      <p class="muted" id="demo-note">Demo account: <strong>maya@example.edu</strong> / <strong>cogni1234</strong></p>
+    </div>
+  </main>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>

@@ -9,6 +9,10 @@
 <body>
   <header>
     <div class="wrap">
+      <div class="userbar">
+        <span id="who">Signed in</span>
+        <button class="ghost" id="logout" type="button">Log out</button>
+      </div>
       <h1>Cogni <span>AI</span></h1>
       <p class="tag">An agent that finds new AI tools, sorts them for you, and writes a short briefing.</p>
       <div class="status" id="status">Loading…</div>
@@ -24,28 +28,18 @@
 
     <section id="tab-briefing" class="panel">
       <div class="card">
-        <h2>1. Pick a student</h2>
-        <p class="muted">The rank uses the student's interest weights, then recency, then novelty.</p>
-        <div class="row">
-          <select id="user-select"></select>
-          <button id="make-brief">Make briefing</button>
+        <h2>Your briefing</h2>
+        <p class="muted">The rank uses your interests, then recency, then novelty.</p>
+        <div id="my-interests" class="chips"></div>
+        <div class="row form-actions">
+          <button id="make-brief">Make my briefing</button>
         </div>
-        <div id="brief-form" class="hidden">
-          <h3>Or add a new student</h3>
-          <div class="grid">
-            <label>Name <input id="new-name" placeholder="Alex" /></label>
-            <label>Email <input id="new-email" placeholder="alex@school.edu" /></label>
-          </div>
-          <div id="interest-chips" class="chips"></div>
-          <button class="ghost" id="create-user">Create student</button>
-        </div>
-        <button class="link" id="toggle-form">Add a new student</button>
       </div>
 
       <div id="brief-output" class="hidden">
         <div class="card">
           <div class="row">
-            <h2>2. Ranked updates</h2>
+            <h2>Ranked updates</h2>
             <div>
               <button class="ghost" id="toggle-md">Hide text</button>
               <button class="ghost" id="download-md">Download .md</button>
@@ -71,7 +65,7 @@
           <label>Source link <input id="news-url" placeholder="https://example.com/story" /></label>
           <label>Source name <input id="news-source" value="manual" /></label>
         </div>
-        <div class="row">
+        <div class="row form-actions">
           <button id="classify">Classify only</button>
           <button id="store">Classify and store</button>
         </div>

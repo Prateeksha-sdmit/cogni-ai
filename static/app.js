@@ -5,8 +5,8 @@ const esc = (text) =>
   String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 let meta = null;
+let account = null;
 let lastBriefing = null;
-const selectedInterests = new Set();
 
 // ---------- tabs ----------
 document.querySelectorAll(".tab").forEach((tab) => {
@@ -51,6 +51,26 @@ function renderMarkdown(md) {
   return out.join("");
 }
 
+// ---------- session ----------
+async function loadAccount() {
+  const response = await fetch("/api/auth/me");
+  if (response.status === 401) {
+    location.replace("/login");
+    throw new Error("signed out");
+  }
+  if (!response.ok) throw new Error(`Server returned ${response.status}`);
+  account = await response.json();
+  $("who").textContent = `Signed in as ${account.name} (${account.email})`;
+  $("my-interests").innerHTML = account.interests.length
+    ? account.interests.map((item) => `<span class="chip on">${esc(item.category)}</span>`).join("")
+    : '<span class="muted">No topics picked yet.</span>';
+}
+
+$("logout").onclick = async () => {
+  await fetch("/api/auth/logout", { method: "POST" });
+  location.replace("/login");
+};
+
 // ---------- load page ----------
 async function loadMeta() {
   meta = await fetch("/api/meta").then((r) => r.json());
@@ -58,21 +78,6 @@ async function loadMeta() {
   $("status").textContent =
     `Database: ${backend} · Classifier: ${llm.enabled ? llm.model : "rules (no LLM key)"} · ` +
     `${counts.tools} tools · ${counts.updates} updates · ${counts.news} news items`;
-
-  $("user-select").innerHTML = meta.users
-    .map((user) => `<option value="${user.id}">${esc(user.name)} (${esc(user.email)})</option>`)
-    .join("");
-
-  $("interest-chips").innerHTML = meta.categories
-    .map((category) => `<span class="chip" data-slug="${esc(category.slug)}">${esc(category.name)}</span>`)
-    .join("");
-  $("interest-chips").onclick = (event) => {
-    const chip = event.target.closest(".chip");
-    if (!chip) return;
-    const slug = chip.dataset.slug;
-    if (selectedInterests.has(slug)) { selectedInterests.delete(slug); chip.classList.remove("on"); }
-    else { selectedInterests.add(slug); chip.classList.add("on"); }
-  };
 }
 
 // ---------- briefing ----------
@@ -106,10 +111,10 @@ function renderItems(items) {
 }
 
 $("make-brief").onclick = async () => {
-  const userId = $("user-select").value;
   $("make-brief").disabled = true;
   try {
-    const response = await fetch(`/api/briefings?user_id=${encodeURIComponent(userId)}`, { method: "POST" });
+    const response = await fetch("/api/briefings", { method: "POST" });
+    if (response.status === 401) { location.replace("/login"); return; }
     if (!response.ok) throw new Error(`Server returned ${response.status}`);
     lastBriefing = await response.json();
     renderItems(lastBriefing.items);
@@ -122,27 +127,6 @@ $("make-brief").onclick = async () => {
   } finally {
     $("make-brief").disabled = false;
   }
-};
-
-$("toggle-form").onclick = () => $("brief-form").classList.toggle("hidden");
-
-$("create-user").onclick = async () => {
-  const body = {
-    name: $("new-name").value.trim() || "Student",
-    email: $("new-email").value.trim(),
-    interests: [...selectedInterests],
-  };
-  if (!body.email) { $("status").textContent = "Add an email first."; return; }
-  const response = await fetch("/api/users", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) { $("status").textContent = "Could not create the student."; return; }
-  await loadMeta();
-  $("user-select").value = String((await response.json()).id);
-  $("brief-form").classList.add("hidden");
-  $("status").textContent = "Student saved. Click Make briefing.";
 };
 
 $("toggle-md").onclick = () => {
@@ -245,5 +229,9 @@ async function loadCatalog() {
     </div>`).join("");
 }
 
-loadMeta().then(() => Promise.all([loadNews(), loadCatalog()]))
-  .catch((error) => ($("status").textContent = "Error: " + error.message));
+loadAccount()
+  .then(() => loadMeta())
+  .then(() => Promise.all([loadNews(), loadCatalog()]))
+  .catch((error) => {
+    if (error.message !== "signed out") $("status").textContent = "Error: " + error.message;
+  });

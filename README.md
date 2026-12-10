@@ -88,6 +88,20 @@ and why a student should care. The prompt forbids extra text, and
 a template builds the same two sentences from the stored tool and update data.
 The briefing is saved to `briefings` and shown in the browser.
 
+### Login
+
+Every person has an account. The site opens on a sign-in page and asks for a
+login (email) and a password. The signed-in account is the student, so the page
+never asks you to pick or create a student.
+
+- New people click **Create account** and pick their topics.
+- A password is stored only as a salted PBKDF2 hash, never as plain text.
+- After sign-in the server sets a signed, `HttpOnly` cookie for 7 days.
+- `/` and every `/api` path except `/api/meta` need the cookie. Without it you
+get the sign-in page, or HTTP 401.
+- The session is signed with `SECRET_KEY`, or with a random key the app saves in
+`data/secret.key`.
+
 ---
 
 ## 2. Steps to run
@@ -156,9 +170,13 @@ python -m app.cli brief --user-id 1
 python -m uvicorn app.main:app --host 0.0.0.0 --port 3000
 ```
 
-Open `http://localhost:3000`. Three tabs:
+Open `http://localhost:3000`. The site asks for a login and a password. Use the
+demo account `maya@example.edu` / `cogni1234`, or click **Create account** and
+pick your own topics.
 
-- **Briefing** — pick a student, get ranked updates with score bars and the text.
+After sign-in there are three tabs:
+
+- **Briefing** — your own ranked updates with score bars and the text.
 - **News lab** — paste a headline, classify it, store it, and read the two-sentence brief.
 - **Catalog** — every tool with its source link and update history.
 
@@ -182,9 +200,11 @@ Or post JSON to `/api/news/bulk` with `[{ "headline": "...", "url": "..." }]`.
 | POST | `/api/classify` | `{ "headline": "..." }` → classification only |
 | POST | `/api/news` | `{ headline, url, source, raw_summary }` → full pipeline |
 | POST | `/api/news/bulk` | list of news items |
-| GET | `/api/users` | students with interests |
-| POST | `/api/users` | `{ name, email, interests: ["coding"] }` |
-| POST | `/api/briefings?user_id=1` | rank + summarize + save |
+| POST | `/api/auth/signup` | `{ name, email, password, interests }` → account + cookie |
+| POST | `/api/auth/login` | `{ email, password }` → cookie |
+| POST | `/api/auth/logout` | clear the cookie |
+| GET | `/api/auth/me` | the signed-in account and its topics |
+| POST | `/api/briefings` | rank + summarize + save, for the signed-in account |
 | GET | `/api/stats` | row counts, kinds, which model classified |
 
 ---
@@ -193,7 +213,8 @@ Or post JSON to `/api/news/bulk` with `[{ "headline": "...", "url": "..." }]`.
 
 ```
 app/
-  config.py     env loading, backend and LLM switch
+  config.py     env loading, backend, LLM and session switch
+  auth.py       password hash and signed session cookie
   models.py     SQLAlchemy schema (MySQL / SQLite)
   db.py         engine, sessions, create tables, seed
   llm.py        OpenAI-compatible client + offline fallback
@@ -208,7 +229,7 @@ data/
   news.json     sample news feed
 schema/
   mysql_schema.sql   MySQL 8 DDL for objective 1
-static/         the three-tab page
+static/         login page and the three-tab page
 ```
 
 ---
@@ -225,6 +246,12 @@ static/         the three-tab page
   `/api/briefings`, and `/api/stats` answered 200 on port 3000.
 - The page was used in a browser: it generated a briefing and showed the
   catalog. The two-sentence guard and the score bars rendered.
+
+- Login was checked in a browser: `/` sent a signed-out visitor to `/login`,
+  the demo account signed in, the briefing was generated for that account, and
+  a new account got its own ranking (Coding and Math first). A wrong password
+  gave 401, a duplicate email gave 409, and `/api/news` without the cookie gave
+  401.
 
 Not checked: no MySQL server could run in this build environment (no root),
 so the app ran on the SQLite fallback. The MySQL path is the same SQLAlchemy
