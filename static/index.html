@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cogni AI — AI tool discovery for students</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Cogni <span>AI</span></h1>
+      <p class="tag">An agent that finds new AI tools, sorts them for you, and writes a short briefing.</p>
+      <div class="status" id="status">Loading…</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button class="tab on" data-tab="briefing">Briefing</button>
+      <button class="tab" data-tab="news">News lab</button>
+      <button class="tab" data-tab="catalog">Catalog</button>
+    </nav>
+
+    <section id="tab-briefing" class="panel">
+      <div class="card">
+        <h2>1. Pick a student</h2>
+        <p class="muted">The rank uses the student's interest weights, then recency, then novelty.</p>
+        <div class="row">
+          <select id="user-select"></select>
+          <button id="make-brief">Make briefing</button>
+        </div>
+        <div id="brief-form" class="hidden">
+          <h3>Or add a new student</h3>
+          <div class="grid">
+            <label>Name <input id="new-name" placeholder="Alex" /></label>
+            <label>Email <input id="new-email" placeholder="alex@school.edu" /></label>
+          </div>
+          <div id="interest-chips" class="chips"></div>
+          <button class="ghost" id="create-user">Create student</button>
+        </div>
+        <button class="link" id="toggle-form">Add a new student</button>
+      </div>
+
+      <div id="brief-output" class="hidden">
+        <div class="card">
+          <div class="row">
+            <h2>2. Ranked updates</h2>
+            <div>
+              <button class="ghost" id="toggle-md">Hide text</button>
+              <button class="ghost" id="download-md">Download .md</button>
+            </div>
+          </div>
+          <div id="brief-items" class="items"></div>
+        </div>
+        <div class="card">
+          <h2>Briefing text</h2>
+          <div id="brief-markdown" class="markdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-news" class="panel hidden">
+      <div class="card">
+        <h2>Try the classifier</h2>
+        <p class="muted">Paste an AI news headline. The agent names the category, the tool, and the change type.</p>
+        <label>Headline
+          <textarea id="headline" rows="2" placeholder="e.g. NotebookLM now turns PDFs into quizzes"></textarea>
+        </label>
+        <div class="grid">
+          <label>Source link <input id="news-url" placeholder="https://example.com/story" /></label>
+          <label>Source name <input id="news-source" value="manual" /></label>
+        </div>
+        <div class="row">
+          <button id="classify">Classify only</button>
+          <button id="store">Classify and store</button>
+        </div>
+        <div id="classify-result" class="result hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>Recent news</h2>
+        <div id="news-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="tab-catalog" class="panel hidden">
+      <div class="card">
+        <h2>Tool catalog and update history</h2>
+        <p class="muted" id="catalog-note"></p>
+        <div id="tool-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Cogni AI · MySQL-ready schema · LLM with rule-based fallback</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

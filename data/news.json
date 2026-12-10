@@ -1,0 +1,107 @@
+[
+  {
+    "headline": "OpenAI raises new funding round at a $500 billion valuation",
+    "url": "https://example.com/news/openai-funding",
+    "source": "TechCrunch",
+    "days_ago": 15,
+    "raw_summary": "The company closed a large new round. The news is about money, not about a product change."
+  },
+  {
+    "headline": "EU Parliament passes new rules for AI in schools",
+    "url": "https://example.com/news/eu-ai-schools",
+    "source": "Reuters",
+    "days_ago": 15,
+    "raw_summary": "The rules cover data protection and teacher training. No tool changed."
+  },
+  {
+    "headline": "Elicit releases a systematic review workspace",
+    "url": "https://example.com/news/elicit-review-workspace",
+    "source": "Elicit Blog",
+    "days_ago": 14,
+    "raw_summary": "The workspace keeps papers, notes, and an extraction table in one place for literature reviews."
+  },
+  {
+    "headline": "Suno launches a student plan for short music tracks",
+    "url": "https://example.com/news/suno-student-plan",
+    "source": "Suno Blog",
+    "days_ago": 13,
+    "raw_summary": "The plan gives more monthly credits at a lower price and is open to verified students."
+  },
+  {
+    "headline": "Google Gemini adds deep research reports for free users",
+    "url": "https://example.com/news/gemini-deep-research",
+    "source": "Google Blog",
+    "days_ago": 12,
+    "raw_summary": "Deep Research builds a multi-step report with sources. Free accounts now get a small monthly limit."
+  },
+  {
+    "headline": "Cursor 2.0 ships a new planning agent",
+    "url": "https://example.com/news/cursor-planning-agent",
+    "source": "Cursor Blog",
+    "days_ago": 11,
+    "raw_summary": "The agent writes a plan before it edits code and can run several tasks in parallel."
+  },
+  {
+    "headline": "Wolfram Alpha improves step-by-step calculus help",
+    "url": "https://example.com/news/wolfram-calculus-steps",
+    "source": "Wolfram Blog",
+    "days_ago": 10,
+    "raw_summary": "The update shows more intermediate steps for integrals and limits on the mobile app."
+  },
+  {
+    "headline": "Canva Magic Studio launches an AI presentation agent",
+    "url": "https://example.com/news/canva-presentation-agent",
+    "source": "Canva Newsroom",
+    "days_ago": 9,
+    "raw_summary": "The agent turns a short brief into a full slide deck with images and speaker notes."
+  },
+  {
+    "headline": "Claude for Education adds a guided learning mode",
+    "url": "https://example.com/news/claude-education-mode",
+    "source": "Anthropic News",
+    "days_ago": 8,
+    "raw_summary": "The mode asks Socratic questions instead of giving answers and is free for campus plans."
+  },
+  {
+    "headline": "Duolingo introduces AI video call practice for learners",
+    "url": "https://example.com/news/duolingo-video-call",
+    "source": "Duolingo Blog",
+    "days_ago": 7,
+    "raw_summary": "Learners talk to an AI character on a video call and get feedback on their answers."
+  },
+  {
+    "headline": "Perplexity releases Comet browser with AI search built in",
+    "url": "https://example.com/news/perplexity-comet",
+    "source": "Perplexity Blog",
+    "days_ago": 6,
+    "raw_summary": "The browser answers questions beside the page and keeps the cited sources in a side panel."
+  },
+  {
+    "headline": "OpenAI launches Study Mode in ChatGPT",
+    "url": "https://example.com/news/chatgpt-study-mode",
+    "source": "OpenAI Blog",
+    "days_ago": 5,
+    "raw_summary": "Study Mode guides students with questions and steps instead of a finished answer."
+  },
+  {
+    "headline": "GitHub Copilot adds agent mode for multi-file edits",
+    "url": "https://example.com/news/copilot-agent-mode",
+    "source": "GitHub Blog",
+    "days_ago": 4,
+    "raw_summary": "Agent mode plans a change, edits several files, and runs the tests inside the editor."
+  },
+  {
+    "headline": "New tool Julius AI turns spreadsheets into reports by chat",
+    "url": "https://example.com/news/julius-ai-launch",
+    "source": "Product Hunt",
+    "days_ago": 3,
+    "raw_summary": "Julius AI reads a CSV, builds charts, and writes a short report from a chat prompt."
+  },
+  {
+    "headline": "NotebookLM now supports video overviews from your PDFs",
+    "url": "https://example.com/news/notebooklm-video-overview",
+    "source": "Google Blog",
+    "days_ago": 2,
+    "raw_summary": "NotebookLM turns lecture PDFs into a short narrated video with slides."
+  }
+]
